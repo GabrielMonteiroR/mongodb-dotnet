@@ -1,0 +1,63 @@
+@MongoExample_HostAddress = http://localhost:5190
+@CatalogRoute = {{MongoExample_HostAddress}}/api/catalog
+
+POST {{CatalogRoute}}
+Content-Type: application/json
+
+{
+  "sku": "TSHIRT-001",
+  "name": "Camiseta Básica Branca",
+  "price": 49.90
+}
+
+###
+
+POST {{CatalogRoute}}
+Content-Type: application/json
+
+{
+  "sku": "NOTE-DELL-G15",
+  "name": "Notebook Dell G15",
+  "price": 5499.00,
+  "specifications": {
+    "Processador": "Intel Core i5",
+    "Memoria": "16GB",
+    "PlacaDeVideo": "RTX 3050",
+    "Gamer": "true"
+  }
+}
+
+###
+
+GET {{CatalogRoute}}
+Accept: application/json
+
+###
+
+## ID DE UM PRODUTO CRIADO ACIMA
+@ProdutoId = 69ece304cc4390fd59f986ec
+
+GET {{CatalogRoute}}/{{ProdutoId}}
+Accept: application/json
+
+###
+
+PUT {{CatalogRoute}}/update/{{ProdutoId}}
+Content-Type: application/json
+
+{
+  "sku": "NOTE-DELL-G15-V2",
+  "name": "Notebook Dell G15 (Atualizado)",
+  "price": 5199.99,
+  "specifications": {
+    "Processador": "Intel Core i5",
+    "Memoria": "32GB",
+    "PlacaDeVideo": "RTX 3050",
+    "Gamer": "true",
+    "Observacao": "Memória RAM expandida"
+  }
+}
+
+###
+
+DELETE {{CatalogRoute}}/delete/{{ProdutoId}}
